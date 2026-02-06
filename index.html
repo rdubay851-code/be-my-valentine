@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  color:white;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:rgba(255,255,255,0.7);
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Pages */
+.page{
+  height:100vh;
+  width:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.page.active{
+  display:flex;
+}
+
+h1{
+  font-size:2.6rem;
+  margin-bottom:20px;
+}
+
+p{
+  font-size:1.2rem;
+  margin-bottom:30px;
+}
+
+button{
+  padding:15px 35px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* Next buttons */
+.next-btn{
+  background:white;
+  color:#ff4d6d;
+  font-size:1.2rem;
+  font-weight:bold;
+}
+
+/* Valentine buttons */
+#yes{
+  background:#00ff99;
+  color:black;
+  font-size:1.6rem;
+  padding:18px 50px;
+}
+
+#no{
+  background:#ff4d6d;
+  color:white;
+  font-size:0.9rem;
+  position:absolute;
+  transition:left 0.25s ease, top 0.25s ease;
+}
+
+/* Final page */
+.final img{
+  width:260px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+.quote{
+  font-size:1.4rem;
+  margin-top:20px;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div>
+    <h1>Hey You 💕</h1>
+    <p>I made something special… just for you 🌹</p>
+    <button class="next-btn" onclick="nextPage()">Next ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div>
+    <h1>You Make My World Brighter ✨</h1>
+    <p>Every smile of yours feels like magic to me 💫</p>
+    <button class="next-btn" onclick="nextPage()">Next ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div>
+    <h1>One Last Question 💖</h1>
+    <p>My heart is already hoping for your answer 🥺</p>
+    <button class="next-btn" onclick="nextPage()">Next ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 4 : QUESTION -->
+<div class="page">
+  <div style="position:relative;height:300px;">
+    <h1>Will You Be My Valentine? 💘</h1>
+    <br><br>
+    <button id="yes" onclick="yesClicked()">YES 💞</button>
+    <button id="no">No 😜</button>
+  </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page final">
+  <div>
+    <h1>She Said YES 💖✨</h1>
+    <p class="quote">
+      "Out of all the hearts in this world, I’m lucky that yours chose mine."
+    </p>
+    <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Love Gif">
+  </div>
+</div>
+
+<script>
+/* Page navigation */
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function nextPage(){
+  pages[currentPage].classList.remove('active');
+  currentPage++;
+  pages[currentPage].classList.add('active');
+}
+
+/* YES button */
+function yesClicked(){
+  pages[currentPage].classList.remove('active');
+  currentPage++;
+  pages[currentPage].classList.add('active');
+}
+
+/* NO button moves ONLY when clicked */
+const noBtn = document.getElementById('no');
+
+noBtn.addEventListener('click', () => {
+  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+/* Floating hearts generator */
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '❤';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = 15 + Math.random() * 20 + 'px';
+  heart.style.animationDuration = 3 + Math.random() * 5 + 's';
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}, 300);
+</script>
+
+</body>
+</html>
